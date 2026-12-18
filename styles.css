@@ -1,0 +1,1189 @@
+/* ==========================================================================
+   KataBaku Pro - Stylesheet Utama (Clean & Siap Presentasi)
+   ==========================================================================
+
+   PANDUAN CEPAT SAAT PRESENTASI (GANTI FONT & WARNA DALAM 5 DETIK):
+   --------------------------------------------------------------------------
+   1. Ganti FONT seluruh web       -> ubah "--font-utama" di blok :root
+   2. Ganti FONT judul saja        -> ubah "--font-judul" di blok :root
+   3. Ganti UKURAN font            -> ubah "--ukuran-font-dasar" (misal 17px)
+   4. Ganti WARNA UTAMA (Biru)     -> ubah "--primary" & "--primary-dark"
+   5. Ganti WARNA BAKU (Hijau)     -> ubah "--emerald" & "--emerald-dark"
+   6. Ganti WARNA TIDAK BAKU       -> ubah "--danger"
+   7. Ganti WARNA LATAR HALAMAN    -> ubah "--bg-page"
+   8. Ganti WARNA TEKS / HURUF     -> ubah "--text-main" & "--text-muted"
+
+   DAFTAR BAGIAN CSS:
+   - BAGIAN 1 : Variabel Font & Warna (:root)
+   - BAGIAN 2 : Reset Dasar & Tipografi Global
+   - BAGIAN 3 : Header, Navbar & Menu Mobile
+   - BAGIAN 4 : Hero Ringkas
+   - BAGIAN 5 : Komponen Umum (Tombol, Kartu, Badge, Skeleton)
+   - BAGIAN 6 : Workspace Analisis Kalimat & Editor
+   - BAGIAN 7 : Notifikasi Sumber, Progres API, Statistik KPI, Token & Diff
+   - BAGIAN 8 : Inspektor KBBI & Kamus Explorer
+   - BAGIAN 9 : Toast, Tombol Scroll Top, Footer & Navigasi Mobile
+   - BAGIAN 10: Responsif (Tablet & Mobile)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   BAGIAN 1: VARIABEL FONT & WARNA
+   Ubah nilai di bawah ini untuk langsung mengubah tampilan seluruh website.
+   ========================================================================== */
+:root {
+    /* --- A. PENGATURAN FONT (HURUF) --- */
+    --font-utama: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; /* Font seluruh isi web */
+    --font-judul: var(--font-utama);                                        /* Font khusus judul (h1, h2, h3, logo) */
+    --ukuran-font-dasar: 16px;                                              /* Ukuran huruf dasar (normal: 16px) */
+
+    /* --- B. WARNA UTAMA & TOMBOL --- */
+    --primary: #2563eb;             /* Warna utama (tombol utama, tab aktif, ikon, border fokus) */
+    --primary-dark: #1d4ed8;        /* Warna utama lebih gelap (hover & gradasi hero) */
+    --primary-soft: #eff6ff;        /* Latar lembut warna utama (badge API & notifikasi) */
+
+    --emerald: #10b981;             /* Warna hijau sukses (tombol Analisis & status Baku) */
+    --emerald-dark: #059669;        /* Warna hijau lebih gelap (teks status Baku) */
+    --emerald-soft: #ecfdf5;        /* Latar lembut status Baku */
+
+    --danger: #dc2626;              /* Warna merah (status Tidak Baku / salah) */
+    --danger-soft: #fef2f2;         /* Latar lembut status Tidak Baku */
+
+    --amber: #d97706;               /* Warna kuning/oranye (kata belum ditemukan / peringatan) */
+    --amber-soft: #fffbeb;          /* Latar lembut peringatan */
+
+    /* --- C. WARNA LATAR BELAKANG & KARTU --- */
+    --bg-page: #f8fafc;             /* Warna latar belakang seluruh halaman */
+    --surface: #ffffff;             /* Warna latar kartu / panel utama */
+    --surface-soft: #f1f5f9;        /* Warna latar lembut (kotak input, KPI, definisi) */
+    --surface-tint: #eff6ff;        /* Warna latar saat hover tombol/chip */
+    --surface-header: rgba(255, 255, 255, 0.94); /* Warna latar navbar atas */
+    --border: #e2e8f0;              /* Warna garis tepi (border) utama */
+
+    /* --- D. WARNA TEKS / HURUF --- */
+    --text-main: #0f172a;           /* Warna teks utama & judul (paling gelap) */
+    --text-muted: #475569;          /* Warna teks isi / deskripsi */
+    --text-light: #64748b;          /* Warna teks keterangan kecil / catatan */
+
+    /* --- E. WARNA HERO & FOOTER (Otomatis mengikuti --primary) --- */
+    --hero-bg: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    --hero-text: #ffffff;           /* Warna tulisan di dalam kotak Hero */
+    --footer-bg: #0f172a;           /* Warna latar belakang Footer bawah */
+    --footer-text: #cbd5e1;         /* Warna teks Footer bawah */
+    --footer-link: #93c5fd;         /* Warna tautan di Footer */
+
+    /* --- F. BAYANGAN, SUDUT MEMBULAT & ANIMASI --- */
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06);
+    --shadow-lg: 0 14px 36px rgba(15, 23, 42, 0.12);
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 18px;
+    --transition-fast: 0.18s ease;
+}
+
+
+/* ==========================================================================
+   BAGIAN 2: RESET DASAR & TIPOGRAFI GLOBAL
+   ========================================================================== */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: var(--ukuran-font-dasar);
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-utama);
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, .logo {
+    font-family: var(--font-judul);
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.muted-text {
+    color: var(--text-light);
+    font-size: 0.85rem;
+}
+
+.word-limit-reached {
+    color: var(--amber);
+    font-weight: 700;
+}
+
+
+/* ==========================================================================
+   BAGIAN 3: HEADER, NAVBAR & MENU MOBILE
+   ========================================================================== */
+.site-header {
+    background: var(--surface-header);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 64px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text-main);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.logo-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    font-size: 0.95rem;
+}
+
+.nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: var(--surface-soft);
+    padding: 0.28rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+}
+
+.nav-tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 0.45rem 1.05rem;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+}
+
+.nav-tab-btn:hover {
+    color: var(--primary);
+}
+
+.nav-tab-btn.active {
+    background: var(--surface);
+    color: var(--primary);
+    box-shadow: var(--shadow-sm);
+}
+
+.hamburger-btn {
+    display: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-main);
+    font-size: 1rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+}
+
+.mobile-drawer {
+    display: none;
+    padding: 0.75rem 0 1rem;
+    border-top: 1px solid var(--border);
+}
+
+.mobile-drawer.open {
+    display: block;
+}
+
+.mobile-drawer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+
+/* ==========================================================================
+   BAGIAN 4: HERO RINGKAS
+   ========================================================================== */
+.hero {
+    padding: 1.4rem 0 1.1rem;
+}
+
+.hero-card {
+    background: var(--hero-bg);
+    color: var(--hero-text);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem 2.1rem;
+    box-shadow: var(--shadow-md);
+}
+
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(255, 255, 255, 0.16);
+    padding: 0.26rem 0.78rem;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    margin-bottom: 0.65rem;
+}
+
+.hero h1 {
+    font-size: clamp(1.38rem, 2.4vw, 1.95rem);
+    font-weight: 800;
+    line-height: 1.24;
+    margin-bottom: 0.45rem;
+}
+
+.hero p {
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 0.94rem;
+    max-width: 650px;
+}
+
+
+/* ==========================================================================
+   BAGIAN 5: KOMPONEN UMUM (TOMBOL, KARTU, BADGE, SKELETON)
+   ========================================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.62rem 1.15rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    min-height: 42px;
+    text-decoration: none;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn-emerald {
+    background: var(--emerald);
+    color: #ffffff;
+}
+
+.btn-emerald:hover {
+    background: var(--emerald-dark);
+}
+
+.btn-outline {
+    background: var(--surface);
+    color: var(--text-main);
+    border-color: var(--border);
+}
+
+.btn-outline:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--surface-tint);
+}
+
+.btn-sm {
+    min-height: 36px;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.83rem;
+}
+
+.btn-xs {
+    min-height: 28px;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.75rem;
+    border-radius: 8px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.45rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.card-title {
+    font-size: 1.06rem;
+    font-weight: 700;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.card-title i {
+    color: var(--primary);
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.68rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.badge-baku { background: var(--emerald-soft); color: var(--emerald-dark); }
+.badge-tidak { background: var(--danger-soft); color: var(--danger); }
+.badge-unknown { background: var(--amber-soft); color: var(--amber); }
+.badge-api { background: var(--primary-soft); color: var(--primary); }
+
+/* Animasi Skeleton saat Memuat Data API */
+.skeleton {
+    height: 15px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, var(--surface-soft) 25%, var(--border) 50%, var(--surface-soft) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.2s infinite;
+    margin-bottom: 0.6rem;
+}
+
+.skeleton.lg { height: 26px; width: 60%; }
+.skeleton.sm { height: 13px; width: 42%; }
+
+@keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+}
+
+
+/* ==========================================================================
+   BAGIAN 6: WORKSPACE ANALISIS KALIMAT & EDITOR
+   ========================================================================== */
+.main-content {
+    padding-bottom: 3.5rem;
+}
+
+.view-panel {
+    display: none;
+}
+
+.view-panel.active {
+    display: block;
+    animation: fadeUp 0.22s ease;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.workspace-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.24fr) minmax(310px, 0.76fr);
+    gap: 1.4rem;
+    align-items: start;
+}
+
+.editor-textarea {
+    width: 100%;
+    min-height: 150px;
+    padding: 1rem 1.1rem;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 0.97rem;
+    line-height: 1.65;
+    color: var(--text-main);
+    background: var(--surface-soft);
+    resize: vertical;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.editor-textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: var(--surface);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    align-items: center;
+}
+
+.editor-actions {
+    margin-top: 0.9rem;
+}
+
+.chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.85rem;
+}
+
+.chip-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.36rem 0.78rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.chip-btn:hover,
+.chip-btn.active {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--surface-tint);
+}
+
+
+/* ==========================================================================
+   BAGIAN 7: NOTIFIKASI SUMBER, PROGRES API, STATISTIK KPI, TOKEN & DIFF
+   ========================================================================== */
+
+/* Banner Notifikasi Sumber Pemeriksaan (Kamus Lokal / KBBI API) */
+.source-notice {
+    margin-top: 1rem;
+    padding: 0.82rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    animation: fadeUp 0.22s ease;
+}
+
+.source-notice-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-size: 0.88rem;
+    margin-top: 1px;
+}
+
+.source-notice-body strong {
+    display: block;
+    font-size: 0.88rem;
+    margin-bottom: 0.1rem;
+}
+
+.source-notice-body span {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+}
+
+.source-notice.notice-local {
+    background: var(--emerald-soft);
+    border-color: rgba(16, 185, 129, 0.28);
+}
+
+.source-notice.notice-local .source-notice-icon {
+    background: var(--emerald);
+    color: #ffffff;
+}
+
+.source-notice.notice-local strong {
+    color: var(--emerald-dark);
+}
+
+.source-notice.notice-hybrid {
+    background: var(--primary-soft);
+    border-color: rgba(37, 99, 235, 0.25);
+}
+
+.source-notice.notice-hybrid .source-notice-icon {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.source-notice.notice-hybrid strong {
+    color: var(--primary-dark);
+}
+
+.source-notice.notice-warn {
+    background: var(--amber-soft);
+    border-color: rgba(217, 119, 6, 0.3);
+}
+
+.source-notice.notice-warn .source-notice-icon {
+    background: var(--amber);
+    color: #ffffff;
+}
+
+.source-notice.notice-warn strong {
+    color: var(--amber);
+}
+
+/* Progres Pemeriksaan KBBI API */
+.api-progress {
+    display: none;
+    margin-top: 1rem;
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.api-progress.show {
+    display: block;
+}
+
+.progress-track {
+    height: 6px;
+    background: rgba(37, 99, 235, 0.16);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 0.5rem;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--emerald));
+    transition: width 0.25s ease;
+}
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.7rem;
+    margin-top: 1rem;
+}
+
+.kpi-box {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.8rem 0.9rem;
+}
+
+.kpi-value {
+    font-size: 1.42rem;
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.kpi-label {
+    font-size: 0.76rem;
+    color: var(--text-light);
+    font-weight: 600;
+    margin-top: 0.18rem;
+}
+
+.kpi-baku .kpi-value { color: var(--emerald-dark); }
+.kpi-tidak .kpi-value { color: var(--danger); }
+.kpi-api .kpi-value { color: var(--primary); }
+.kpi-unknown .kpi-value { color: var(--amber); }
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-top: 1.05rem;
+    padding-top: 0.95rem;
+    border-top: 1px solid var(--border);
+}
+
+.results-wrap {
+    margin-top: 1rem;
+}
+
+.sentence-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.15rem;
+    background: var(--surface-soft);
+    margin-bottom: 1rem;
+}
+
+.sentence-card.status-tidak-baku { border-left: 4px solid var(--danger); }
+.sentence-card.status-baku { border-left: 4px solid var(--emerald); }
+.sentence-card.status-unknown { border-left: 4px solid var(--amber); }
+
+.sentence-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.7rem;
+}
+
+.interactive-tokens {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.42rem;
+    align-items: center;
+    margin-bottom: 0.9rem;
+}
+
+.token-pill {
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 0.3rem 0.62rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    transition: all var(--transition-fast);
+    min-height: 34px;
+}
+
+.token-pill.token-baku {
+    background: var(--emerald-soft);
+    color: var(--emerald-dark);
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+.token-pill.token-tidak-baku {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: rgba(220, 38, 38, 0.3);
+    text-decoration: underline wavy var(--danger);
+}
+
+.token-pill.token-unknown {
+    background: var(--amber-soft);
+    color: var(--amber);
+    border-color: rgba(217, 119, 6, 0.3);
+}
+
+.token-pill.selected {
+    outline: 2.5px solid var(--primary);
+}
+
+.token-pill:hover {
+    transform: translateY(-1px);
+}
+
+.correction-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.correction-box-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--emerald-dark);
+}
+
+.correction-text {
+    font-size: 0.96rem;
+    color: var(--text-main);
+    line-height: 1.65;
+}
+
+.diff-old {
+    background: var(--danger-soft);
+    color: var(--danger);
+    text-decoration: line-through;
+    padding: 0.08rem 0.34rem;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.diff-new {
+    background: var(--emerald-soft);
+    color: var(--emerald-dark);
+    padding: 0.08rem 0.34rem;
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+.sentence-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+.history-strip {
+    margin-top: 1.2rem;
+    padding-top: 0.95rem;
+    border-top: 1px solid var(--border);
+}
+
+.history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+
+/* ==========================================================================
+   BAGIAN 8: INSPEKTOR KBBI & KAMUS EXPLORER
+   ========================================================================== */
+.inspector-card {
+    position: sticky;
+    top: 80px;
+}
+
+.inspector-empty {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--text-light);
+}
+
+.inspector-empty i {
+    font-size: 2.1rem;
+    color: var(--primary);
+    opacity: 0.65;
+    margin-bottom: 0.7rem;
+}
+
+.inspector-empty h3 {
+    color: var(--text-main);
+    font-size: 1rem;
+    margin-bottom: 0.35rem;
+}
+
+.kbbi-entry-head {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.8rem;
+    margin-bottom: 0.95rem;
+}
+
+.kbbi-lemma-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.kbbi-lemma-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.kbbi-lemma {
+    font-size: 1.48rem;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.kbbi-syllable {
+    font-size: 0.88rem;
+    color: var(--text-light);
+    margin-top: 0.2rem;
+}
+
+.kbbi-def-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-bottom: 0.95rem;
+}
+
+.kbbi-def-item {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 0.9rem;
+    font-size: 0.93rem;
+}
+
+.kbbi-pos {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: var(--primary-soft);
+    color: var(--primary);
+    padding: 0.14rem 0.48rem;
+    border-radius: 6px;
+    margin-right: 0.42rem;
+}
+
+.kbbi-example {
+    font-size: 0.83rem;
+    color: var(--text-light);
+    font-style: italic;
+    margin-top: 0.32rem;
+}
+
+.kbbi-rel-section {
+    margin-top: 0.8rem;
+}
+
+.kbbi-rel-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-light);
+    margin-bottom: 0.4rem;
+}
+
+.rel-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.38rem;
+}
+
+.rel-chip {
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.24rem 0.64rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.rel-chip:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--surface-tint);
+}
+
+/* Pencarian Kamus KBBI */
+.search-hero-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-bottom: 1rem;
+}
+
+.search-input {
+    flex: 1;
+    min-width: 220px;
+    min-height: 44px;
+    padding: 0.62rem 0.95rem;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.94rem;
+    background: var(--surface-soft);
+    color: var(--text-main);
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: var(--surface);
+}
+
+
+/* ==========================================================================
+   BAGIAN 9: TOAST, TOMBOL SCROLL TOP, FOOTER & NAVIGASI MOBILE
+   ========================================================================== */
+.toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--surface);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    padding: 0.8rem 1.15rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.86rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    z-index: 3000;
+    opacity: 0;
+    transform: translateY(14px);
+    pointer-events: none;
+    transition: all 0.24s ease;
+    max-width: 380px;
+}
+
+.toast.toast-success {
+    border-left-color: var(--emerald);
+}
+
+.toast.toast-info {
+    border-left-color: var(--primary);
+}
+
+.toast.toast-warn {
+    border-left-color: var(--amber);
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.scroll-top-btn {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--primary);
+    box-shadow: var(--shadow-md);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
+    transition: all 0.22s ease;
+    z-index: 900;
+}
+
+.scroll-top-btn.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+/* Navigasi Bawah Mobile (2 Kolom) */
+.mobile-bottom-nav {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--surface-header);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    z-index: 950;
+    padding: 0.35rem 0.5rem calc(0.35rem + env(safe-area-inset-bottom));
+}
+
+.mobile-bottom-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.4rem;
+}
+
+.mobile-bottom-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-light);
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.42rem 0.25rem;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    cursor: pointer;
+}
+
+.mobile-bottom-btn i {
+    font-size: 1.05rem;
+}
+
+.mobile-bottom-btn.active {
+    color: var(--primary);
+    background: var(--surface-tint);
+}
+
+/* Footer */
+.site-footer {
+    background: var(--footer-bg);
+    color: var(--footer-text);
+    padding: 1.65rem 0;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.footer-links {
+    margin-bottom: 0.5rem;
+}
+
+.site-footer a {
+    color: var(--footer-link);
+    text-decoration: none;
+    margin: 0 0.75rem;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+
+/* ==========================================================================
+   BAGIAN 10: RESPONSIF (TABLET & MOBILE)
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .hero-card {
+        padding: 1.45rem;
+    }
+
+    .workspace-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .inspector-card {
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding-bottom: 70px;
+    }
+
+    .container {
+        padding: 0 14px;
+    }
+
+    .nav-tabs {
+        display: none;
+    }
+
+    .hamburger-btn {
+        display: inline-flex;
+    }
+
+    .hero {
+        padding: 1rem 0 0.85rem;
+    }
+
+    .hero-card,
+    .card {
+        padding: 1.15rem;
+        border-radius: var(--radius-md);
+    }
+
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mobile-bottom-nav {
+        display: block;
+    }
+
+    .action-bar .btn {
+        flex: 1 1 auto;
+    }
+
+    .scroll-top-btn {
+        bottom: 80px;
+        left: 14px;
+    }
+
+    .toast {
+        bottom: 80px;
+        left: 14px;
+        right: 14px;
+        max-width: none;
+        text-align: left;
+    }
+}
+
+@media (max-width: 420px) {
+    .logo span:last-child {
+        font-size: 1rem;
+    }
+}

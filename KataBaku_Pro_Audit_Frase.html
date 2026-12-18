@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <!-- =====================================================================
+         PANDUAN CEPAT PRESENTASI (GANTI FONT & WARNA)
+         =====================================================================
+         1. GANTI FONT (Huruf):
+            - Ganti link Google Fonts di bawah ini (misal: Poppins, Inter, Roboto, Lora).
+            - Lalu ubah variabel "--font-utama" di file css/styles.css (Bagian 1).
+         2. GANTI WARNA (Latar, Teks, Tombol, Aksen):
+            - Buka file css/styles.css bagian paling atas (:root).
+            - Cukup ubah nilai warna hex (contoh: #2563eb) di sana, seluruh web
+              akan langsung ikut berubah otomatis.
+
+         DAFTAR BAGIAN HTML DI FILE INI:
+         - BAGIAN 1 : Header & Navbar (Logo & 2 Tab Navigasi Utama)
+         - BAGIAN 2 : Hero Ringkas (Judul & Deskripsi Aplikasi)
+         - BAGIAN 3 : Panel 1 - Analisis Kalimat & Inspektor KBBI
+         - BAGIAN 4 : Panel 2 - Jelajah Kamus KBBI (API)
+         - BAGIAN 5 : Footer & Navigasi Mobile
+         ===================================================================== -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KataBaku Pro — Deteksi Kosakata Baku KBBI</title>
+
+    <!-- [FONT GOOGLE] Ganti nama font di URL ini jika ingin mengganti jenis huruf -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- [IKON] Pustaka ikon Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- [STYLESHEET UTAMA] Pengaturan warna, font, dan tata letak ada di css/styles.css -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- =====================================================================
+         BAGIAN 1: HEADER & NAVBAR
+         Tampilan ultra-clean: hanya Logo di kiri dan 2 Tab Navigasi utama.
+         ===================================================================== -->
+    <header class="site-header">
+        <div class="container">
+            <nav class="nav-bar" aria-label="Navigasi Utama">
+                <!-- Logo Aplikasi -->
+                <a href="#" class="logo" onclick="switchView('analisis'); return false;">
+                    <span class="logo-badge"><i class="fas fa-book-open"></i></span>
+                    <span>KataBaku Pro</span>
+                </a>
+
+                <!-- Tab Navigasi Desktop (2 menu utama) -->
+                <div class="nav-tabs" role="tablist">
+                    <button type="button" class="nav-tab-btn active" data-view="analisis" onclick="switchView('analisis')">
+                        <i class="fas fa-spell-check"></i> Analisis Kalimat
+                    </button>
+                    <button type="button" class="nav-tab-btn" data-view="kamus" onclick="switchView('kamus')">
+                        <i class="fas fa-search"></i> Kamus KBBI
+                    </button>
+                </div>
+
+                <!-- Tombol Menu Mobile (hanya muncul di layar HP) -->
+                <button type="button" class="hamburger-btn" id="hamburgerBtn" onclick="toggleMobileDrawer()" aria-label="Buka Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+
+            <!-- Menu Lipat untuk Layar Mobile -->
+            <div class="mobile-drawer" id="mobileDrawer">
+                <div class="mobile-drawer-links">
+                    <button type="button" class="btn btn-outline" onclick="switchView('analisis'); toggleMobileDrawer(false)">
+                        <i class="fas fa-spell-check"></i> Analisis Kalimat
+                    </button>
+                    <button type="button" class="btn btn-outline" onclick="switchView('kamus'); toggleMobileDrawer(false)">
+                        <i class="fas fa-search"></i> Kamus KBBI
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         BAGIAN 2: HERO RINGKAS
+         Tampilan bersih dan fokus berisi judul serta deskripsi singkat web.
+         ===================================================================== -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-card">
+                <div class="hero-intro">
+                    <div class="hero-eyebrow">
+                        <i class="fas fa-check-double"></i> Pemeriksa Ejaan Baku Bahasa Indonesia
+                    </div>
+                    <h1>Deteksi Kosakata Baku Berbasis KBBI</h1>
+                    <p>Pemeriksaan dilakukan otomatis dari kamus lokal terlebih dahulu, lalu kata yang belum terdaftar diverifikasi langsung ke KBBI REST API.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         KONTEN UTAMA (2 PANEL TAB: ANALISIS KALIMAT & KAMUS KBBI)
+         ===================================================================== -->
+    <main class="container main-content">
+
+        <!-- =================================================================
+             BAGIAN 3: PANEL 1 — ANALISIS KALIMAT & INSPEKTOR KBBI
+             ================================================================= -->
+        <section id="view-analisis" class="view-panel active" aria-label="Analisis Kalimat">
+            <div class="workspace-grid">
+
+                <!-- Kolom Kiri: Editor Teks & Hasil Token (1 kalimat per halaman) -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-pen-to-square"></i> Pemeriksa Kalimat</h2>
+                        <span class="muted-text" id="liveStats">0/50 kata &bull; 0 kalimat</span>
+                    </div>
+
+                    <!-- Kotak Input Teks Utama (maksimal 50 kata, mendukung Ctrl+Enter) -->
+                    <textarea
+                        id="inputText"
+                        class="editor-textarea"
+                        placeholder="Ketik atau tempel maksimal 50 kata bahasa Indonesia di sini... (Tekan Ctrl+Enter untuk menganalisis)"
+                    ></textarea>
+
+                    <!-- Tombol Aksi Analisis -->
+                    <div class="action-bar editor-actions">
+                        <button type="button" class="btn btn-emerald" id="analyzeBtn" onclick="analyzeText()">
+                            <i class="fas fa-wand-magic-sparkles"></i> Analisis Sekarang
+                        </button>
+                    </div>
+
+                    <!-- Progres Saat Kata Tidak Ada di data.js dan Sedang Dicek ke KBBI API -->
+                    <div class="api-progress" id="apiProgress">
+                        <div id="apiProgressLabel">Memeriksa kata ke KBBI API...</div>
+                        <div class="progress-track"><div class="progress-fill" id="apiProgressFill"></div></div>
+                    </div>
+
+                    <!-- Banner Notifikasi Sumber Pemeriksaan (Kamus Lokal vs KBBI API) -->
+                    <div class="source-notice hidden" id="checkSourceNotice" role="status" aria-live="polite"></div>
+
+                    <!-- Ringkasan Statistik Hasil Analisis (KPI) -->
+                    <div class="kpi-grid hidden" id="kpiStrip">
+                        <div class="kpi-box kpi-baku">
+                            <div class="kpi-value" id="kpiBaku">0</div>
+                            <div class="kpi-label">Bentuk Baku</div>
+                        </div>
+                        <div class="kpi-box kpi-tidak">
+                            <div class="kpi-value" id="kpiTidakBaku">0</div>
+                            <div class="kpi-label">Perlu Perbaikan</div>
+                        </div>
+                        <div class="kpi-box kpi-api">
+                            <div class="kpi-value" id="kpiApi">0</div>
+                            <div class="kpi-label">Dicek KBBI API</div>
+                        </div>
+                        <div class="kpi-box kpi-unknown">
+                            <div class="kpi-value" id="kpiUnknown">0</div>
+                            <div class="kpi-label">Belum Ditemukan</div>
+                        </div>
+                    </div>
+
+                    <!-- Filter Kata Berdasarkan Status -->
+                    <div class="filter-bar hidden" id="filterBar">
+                        <span class="muted-text" style="font-weight:600;">Saring kata:</span>
+                        <div class="chip-row" style="margin-bottom:0;">
+                            <button type="button" class="chip-btn active" data-token-filter="all" onclick="setTokenFilter('all')">Semua</button>
+                            <button type="button" class="chip-btn" data-token-filter="tidak-baku" onclick="setTokenFilter('tidak-baku')">Tidak Baku</button>
+                            <button type="button" class="chip-btn" data-token-filter="baku" onclick="setTokenFilter('baku')">Baku</button>
+                            <button type="button" class="chip-btn" data-token-filter="unknown" onclick="setTokenFilter('unknown')">Belum Ditemukan</button>
+                        </div>
+                    </div>
+
+                    <!-- Wadah Hasil Token Interaktif & Navigasi Kalimat (Sebelumnya / Berikutnya) -->
+                    <div id="results" class="results-wrap"></div>
+
+                    <!-- Riwayat Analisis Terakhir -->
+                    <div class="history-strip hidden" id="historySection">
+                        <div class="history-header">
+                            <strong class="muted-text"><i class="fas fa-clock-rotate-left"></i> Riwayat Terakhir</strong>
+                            <button type="button" class="btn btn-outline btn-xs" onclick="clearHistory()">Hapus</button>
+                        </div>
+                        <div class="chip-row" id="historyChips"></div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Inspektor Detail Kata KBBI -->
+                <aside class="card inspector-card" id="inspectorPanel" aria-label="Inspektor Detail KBBI">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-microscope"></i> Inspektor KBBI</h2>
+                        <span class="badge badge-api" id="inspectorSourceBadge">Siap</span>
+                    </div>
+                    <div id="inspectorBody">
+                        <div class="inspector-empty">
+                            <i class="fas fa-hand-pointer"></i>
+                            <h3>Klik Kata pada Hasil Analisis</h3>
+                            <p class="muted-text">Pilih kata untuk melihat pemenggalan suku kata, kelas kata, arti resmi KBBI, dan rekomendasi bentuk bakunya.</p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             BAGIAN 4: PANEL 2 — JELAJAH KAMUS KBBI LANGSUNG VIA API
+             ================================================================= -->
+        <section id="view-kamus" class="view-panel" aria-label="Kamus KBBI Langsung">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title"><i class="fas fa-book-atlas"></i> Kamus Besar Bahasa Indonesia (KBBI API)</h2>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="fetchRandomDictionaryWord()">
+                        <i class="fas fa-shuffle"></i> Kata Acak
+                    </button>
+                </div>
+
+                <!-- Form Pencarian Kamus -->
+                <form class="search-hero-row" onsubmit="event.preventDefault(); searchDictionaryWord();">
+                    <input
+                        type="text"
+                        id="dictSearchInput"
+                        class="search-input"
+                        placeholder="Ketik 1 kata bahasa Indonesia untuk dicek di KBBI (tekan '/' untuk fokus)..."
+                        autocomplete="off"
+                    >
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-search"></i> Cari Kata
+                    </button>
+                </form>
+
+                <!-- Riwayat Pencarian Kamus -->
+                <div class="chip-row" id="dictHistoryChips"></div>
+
+                <!-- Wadah Hasil Kamus KBBI -->
+                <div id="dictResultContainer">
+                    <div class="inspector-empty">
+                        <i class="fas fa-book-open-reader"></i>
+                        <h3>Cari Entri Resmi KBBI</h3>
+                        <p class="muted-text">Menampilkan status baku atau tidak baku, pemenggalan suku kata, definisi lengkap, serta kata turunan dari KBBI API.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         BAGIAN 5: FOOTER & NAVIGASI BAWAH MOBILE
+         ===================================================================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="https://kbbi.kemendikdasmen.go.id/" target="_blank" rel="noopener noreferrer">KBBI Kemendikdasmen</a>
+                <a href="https://kbbi-api.ruell.workers.dev/" target="_blank" rel="noopener noreferrer">KBBI API Endpoint</a>
+            </div>
+            <p>&copy; 2026 KataBaku Pro &bull; Deteksi Kosakata Baku Berbasis KBBI API</p>
+        </div>
+    </footer>
+
+    <!-- Navigasi Bawah Khusus Perangkat Mobile (2 Menu Utama) -->
+    <nav class="mobile-bottom-nav" aria-label="Navigasi Cepat Mobile">
+        <div class="mobile-bottom-grid">
+            <button type="button" class="mobile-bottom-btn active" data-view="analisis" onclick="switchView('analisis')">
+                <i class="fas fa-spell-check"></i>
+                <span>Analisis</span>
+            </button>
+            <button type="button" class="mobile-bottom-btn" data-view="kamus" onclick="switchView('kamus')">
+                <i class="fas fa-book"></i>
+                <span>Kamus KBBI</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Tombol Kembali ke Atas & Notifikasi Toast -->
+    <button type="button" id="scrollTopBtn" class="scroll-top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="Kembali ke atas" aria-label="Kembali ke atas">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Modul Data Kamus Lokal & Logika Aplikasi -->
+    <script src="js/data.js" defer></script>
+    <script src="js/app.js" defer></script>
+</body>
+</html>
